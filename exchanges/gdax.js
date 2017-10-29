@@ -25,7 +25,7 @@ GDAX.prototype.update = function() {
     var self = this;
     var options = {
         host: 'min-api.cryptocompare.com',
-        path: '/data/pricemultifull?fsyms=BTC&tsyms=USD&e=Coinbase',
+        path: '/data/pricemultifull?fsyms=ETH&tsyms=USD&e=Coinbase',
         port: 443,
         method: 'GET'
     };
@@ -38,10 +38,10 @@ GDAX.prototype.update = function() {
 
         response.on('end', function() {
             var data = JSON.parse(str);
-            var bid = parseFloat(data.RAW.BTC.USD.PRICE);
-            var ask = parseFloat(data.RAW.BTC.USD.PRICE);
-            var last = parseFloat(data.RAW.BTC.USD.PRICE);
-            var volume = parseFloat(data.RAW.BTC.USD.VOLUME24HOUR);
+            var bid = parseFloat(data.RAW.ETH.USD.PRICE);
+            var ask = parseFloat(data.RAW.ETH.USD.PRICE);
+            var last = parseFloat(data.RAW.ETH.USD.PRICE);
+            var volume = parseFloat(data.RAW.ETH.USD.VOLUME24HOUR);
 	    self.bid = ask-.01;
 	    self.ask = ask;
             self.last = last;
