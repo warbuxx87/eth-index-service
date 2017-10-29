@@ -25,7 +25,7 @@ FINEX.prototype.update = function() {
     var self = this;
     var options = {
         host: 'api.bitfinex.com',
-        path: '/v1/pubticker/BTCUSD',
+        path: '/v1/pubticker/ETHUSD',
         port: 443,
         method: 'GET'
     };
