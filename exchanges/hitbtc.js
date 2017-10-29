@@ -6,7 +6,7 @@ function HITBTC() {
     this.last = 0;
     this.volume = 0;
     this.name = 'HitBTC';
-    this.idx2 = 1;
+    this.idx = 1;
     this.updated = new Date(2000, 1, 1);
     this.sell_make = "";
     this.sell_take = "";
@@ -25,7 +25,7 @@ HITBTC.prototype.update = function() {
     var self = this;
     var options = {
         host: 'api.hitbtc.com',
-        path: '/api/1/public/BTCUSD/ticker',
+        path: '/api/1/public/ETHUSD/ticker',
         port: 443,
         method: 'GET'
     };
@@ -42,10 +42,10 @@ HITBTC.prototype.update = function() {
             self.ask = parseFloat(data.ask);
             self.last = parseFloat(data.last);
             self.volume = parseFloat(data.volume);
-            self.buy_make = ((self.bid + 0.01) * 1.0009 - self.idx2) / self.idx2 * 100;
-            self.sell_make = ((self.ask - 0.01) / 1.0009 - self.idx2) / self.idx2 * 100;
-            self.buy_take = (self.ask * 1.001 - self.idx2) / self.idx2 * 100;
-            self.sell_take = (self.bid / 1.001 - self.idx2) / self.idx2 * 100;
+            self.buy_make = ((self.bid + 0.01) * 1.0009 - self.idx) / self.idx * 100;
+            self.sell_make = ((self.ask - 0.01) / 1.0009 - self.idx) / self.idx * 100;
+            self.buy_take = (self.ask * 1.001 - self.idx) / self.idx * 100;
+            self.sell_take = (self.bid / 1.001 - self.idx) / self.idx * 100;
             self.updated = new Date();
         });
     }
