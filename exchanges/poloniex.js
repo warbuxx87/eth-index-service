@@ -6,7 +6,7 @@ function POLONIEX() {
     this.last = 0;
     this.volume = 0;
     this.name = 'Poloniex';
-    this.idx2 = 1;
+    this.idx = 1;
     this.updated = new Date(2000, 1, 1);
     this.fee = 0.2;
     this.sell_make = "";
@@ -42,14 +42,14 @@ POLONIEX.prototype.update = function() {
         //the whole response has been recieved, so we just print it out here
         response.on('end', function() {
             var data = JSON.parse(str);
-            self.bid = parseFloat(data.USDT_BTC.highestBid);
-            self.ask = parseFloat(data.USDT_BTC.lowestAsk);
-            self.last = parseFloat(data.USDT_BTC.last);
-            self.volume = parseFloat(data.USDT_BTC.quoteVolume);
-	    self.buy_make = ((self.bid + 0.01) * 1.0015 - self.idx2) / self.idx2 * 100;
-            self.sell_make = ((self.ask - 0.01) / 1.0015 - self.idx2) / self.idx2 * 100;
-            self.buy_take = (self.ask * 1.0025 - self.idx2) / self.idx2 * 100;
-            self.sell_take = (self.bid / 1.0025 - self.idx2) / self.idx2 * 100;
+            self.bid = parseFloat(data.USDT_ETH.highestBid);
+            self.ask = parseFloat(data.USDT_ETH.lowestAsk);
+            self.last = parseFloat(data.USDT_ETH.last);
+            self.volume = parseFloat(data.USDT_ETH.quoteVolume);
+	    self.buy_make = ((self.bid + 0.01) * 1.0015 - self.idx) / self.idx * 100;
+            self.sell_make = ((self.ask - 0.01) / 1.0015 - self.idx) / self.idx * 100;
+            self.buy_take = (self.ask * 1.0025 - self.idx) / self.idx * 100;
+            self.sell_take = (self.bid / 1.0025 - self.idx) / self.idx * 100;
             self.updated = new Date();
         });
     }
