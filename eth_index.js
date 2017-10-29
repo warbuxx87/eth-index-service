@@ -2,7 +2,7 @@
 var express = require('express');
 var fs = require('fs');
 var xbx = require('./exchanges/xbx');
-var quadriga = require('./exchanges/quadriga');
+//var quadriga = require('./exchanges/quadriga');
 var gemini = require('./exchanges/gemini');
 var kraken = require('./exchanges/kraken');
 var gdax = require('./exchanges/gdax');
@@ -119,7 +119,7 @@ var BtcMonitor = function() {
             res.setHeader('Content-Type', 'application/json');
             res.setHeader('Cache-Control', 'no-cache, no-store');
             res.end(JSON.stringify({
-                markets: [self.quadriga, self.gemini, self.kraken, self.gdax, self.finex, self.stamp, self.bittrex, self.poloniex, self.cex, self.liqui, self.binance, self.hitbtc ],
+                markets: [self.gemini, self.kraken, self.gdax, self.finex, self.stamp, self.bittrex, self.poloniex, self.cex, self.liqui, self.binance, self.hitbtc ],
                 idx: self.xbx.idx,
             }));
         };
@@ -167,7 +167,6 @@ var BtcMonitor = function() {
             console.log('%s: Node server started on %s:%d ...',
                 Date(Date.now()), self.ipaddress, self.port);
         });
-        self.quadriga = new quadriga();
 	    self.gemini = new gemini();
         self.kraken = new kraken();
 	    self.gdax = new gdax();
@@ -180,7 +179,7 @@ var BtcMonitor = function() {
         self.binance = new binance();
 	    self.hitbtc = new hitbtc();
 	    //self.bitmex = new bitmex();
-        self.xbx = new xbx([ self.quadriga, self.gemini, self.kraken, self.gdax, self.finex, self.stamp, self.bittrex, self.poloniex, self.cex, self.liqui, self.binance, self.hitbtc ]);
+        self.xbx = new xbx([ self.gemini, self.kraken, self.gdax, self.finex, self.stamp, self.bittrex, self.poloniex, self.cex, self.liqui, self.binance, self.hitbtc ]);
     };
 
 }; /*  Sample Application.  */
