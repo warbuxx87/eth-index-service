@@ -25,7 +25,7 @@ KRAKEN.prototype.update = function() {
     var self = this;
     var options = {
         host: 'api.kraken.com',
-        path: '/0/public/Ticker?pair=xbtusd',
+        path: '/0/public/Ticker?pair=ethusd',
         port: 443,
         method: 'GET'
     };
@@ -39,7 +39,7 @@ KRAKEN.prototype.update = function() {
 
         response.on('end', function() {
             var data = JSON.parse(str);
-            var res = data.result.XXBTZUSD;
+            var res = data.result.XETHZUSD;
             var bid = res.b[0];
             var ask = res.a[0];
             var last = res.c[0];
