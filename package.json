@@ -1,11 +1,11 @@
 {
-  "name": "btc_index_monitor",
+  "name": "eth_index_monitor",
   "version": "1.0.0",
-  "description": "Arbitrage Exchange Monitor Bitcoin",
+  "description": "Arbitrage Exchange Monitor Ethereum",
   "keywords": [
     "Crypto",
     "Node.js",
-    "Bitcoin",
+    "Ethereum",
     "Exchange Monitor"
   ],
   "author": {
@@ -13,10 +13,10 @@
     "email": "ryan@net-critical.com",
     "url": "https://www.net-critical.com/"
   },
-  "homepage": "http://btc.arbi.ninja/",
+  "homepage": "http://eth.arbi.ninja/",
   "repository": {
     "type": "git",
-    "url": "https://bitbucket.org/netcritical/btc.arbi.ninja"
+    "url": "https://bitbucket.org/netcritical/eth.arbi.ninja"
   },
   "engines": {
     "node": ">= 0.6.0",
@@ -29,5 +29,5 @@
   "devDependencies": {},
   "bundleDependencies": [],
   "private": true,
-  "main": "btcMonitor.js"
+  "main": "ethMonitor.js"
 }
