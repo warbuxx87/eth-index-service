@@ -25,7 +25,7 @@ STAMP.prototype.update = function() {
     var self = this;
     var options = {
         host: 'www.bitstamp.net',
-        path: '/api/ticker/',
+        path: '/api/v2/ticker/ethusd/',
         port: 443,
         method: 'GET'
     };
