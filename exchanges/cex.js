@@ -26,7 +26,7 @@ CEX.prototype.update = function() {
 
     var options = {
         host: 'cex.io',
-        path: '/api/ticker/BTC/USD',
+        path: '/api/ticker/ETH/USD',
         port: 443,
         method: 'GET'
     };
