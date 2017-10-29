@@ -2,7 +2,7 @@
 <html ng-app="proview" >
 <head>
   <meta charset="utf-8">
-  <title>Arbitrage - Exchange Monitor Bitcoin</title>
+  <title>Arbitrage - Exchange Monitor Ethereum</title>
   <script src="angular.min.js"></script>
   <script src="app.js"></script>
    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -35,7 +35,7 @@
 <body ng-controller="MainCtrl" class="page-header-fixed page-quick-sidebar-over-content page-full-width page-footer">
 
 	<div class="page-logo center">   
-                <span class="temp_logo">Arbitrage Exchange Monitor Bitcoin</span>   
+                <span class="temp_logo">Arbitrage Exchange Monitor Ethereum</span>   
         </div>
 
 <!-- BEGIN CONTAINER -->
@@ -51,7 +51,7 @@
                 <div class="col-md-12">
                     <!-- BEGIN PAGE TITLE & BREADCRUMB-->
                     <h3 class="page-title">
-                        BTC/USD Market
+                        ETH/USD Market
                     </h3>
 				</div>
 			</div>
@@ -61,7 +61,7 @@
 				<div class="portlet box green">
                         <div class="portlet-title">
                             <div class="caption">USD Price Index: {{data.idx}} </div>
-                            <div class="tools"><i data-original-title="live comparison of BTC/USD bid & ask prices" data-placement="top" data-container="body" class="fa fa-question tooltips"></i></div>
+                            <div class="tools"><i data-original-title="live comparison of ETH/USD bid & ask prices" data-placement="top" data-container="body" class="fa fa-question tooltips"></i></div>
                         </div>
                         <div class="portlet-body">                         
   <table class="table table-bordered table-hover table-striped">
@@ -81,7 +81,7 @@
         <td>${{ round10(market.bid, 2) }}</td>
         <td>${{ round10(market.ask, 2) }}</td>
 	<td>${{ round10(market.last, 2) }} </td>
-        <td>{{ round10(market.volume, 2) }} BTC </td>
+        <td>{{ round10(market.volume, 2) }} ETH </td>
         <td>{{ market.updated.toString().substr(11, 8) }}</td>    
     </tr>
     </tbody>
