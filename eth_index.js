@@ -34,8 +34,8 @@ var BtcMonitor = function() {
      */
     self.setupVariables = function() {
         //  Set the environment variables we need.
-        self.host = "btc.arbi.ninja"
-	    self.ipaddress = "159.203.44.213";
+        self.host = "eth.arbi.ninja"
+	    self.ipaddress = "159.203.58.203";
         self.port = process.env.OPENSHIFT_NODEJS_PORT || 8080;
 
         if (typeof self.ipaddress === "undefined") {
