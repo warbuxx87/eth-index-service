@@ -25,7 +25,7 @@ GEM.prototype.update = function() {
     var self = this;
     var options = {
         host: 'api.gemini.com',
-        path: '/v1/pubticker/btcusd',
+        path: '/v1/pubticker/ethusd',
         port: 443,
         method: 'GET'
     };
