@@ -11,7 +11,7 @@ function EHX(index_acceptors) {
     }
 }
 
-ECX.prototype.update = function() {
+EHX.prototype.update = function() {
     var self = this;
 
     var options = {
