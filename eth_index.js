@@ -1,7 +1,7 @@
 #!/bin/env node
 var express = require('express');
 var fs = require('fs');
-var ecx = require('./exchanges/ecx');
+var ehx = require('./exchanges/ehx');
 var gemini = require('./exchanges/gemini');
 var kraken = require('./exchanges/kraken');
 var gdax = require('./exchanges/gdax');
@@ -118,7 +118,7 @@ var EthMonitor = function() {
             res.setHeader('Cache-Control', 'no-cache, no-store');
             res.end(JSON.stringify({
                 markets: [self.gemini, self.kraken, self.gdax, self.finex, self.stamp, self.bittrex, self.poloniex, self.cex, self.liqui, self.binance, self.hitbtc ],
-                idx: self.ecx.idx,
+                idx: self.ehx.idx,
             }));
         };
 
@@ -177,7 +177,7 @@ var EthMonitor = function() {
         self.binance = new binance();
 	    self.hitbtc = new hitbtc();
 	    //self.bitmex = new bitmex();
-        self.ecx = new ecx([ self.gemini, self.kraken, self.gdax, self.finex, self.stamp, self.bittrex, self.poloniex, self.cex, self.liqui, self.binance, self.hitbtc ]);
+        self.ehx = new ehx([ self.gemini, self.kraken, self.gdax, self.finex, self.stamp, self.bittrex, self.poloniex, self.cex, self.liqui, self.binance, self.hitbtc ]);
     };
 
 };
