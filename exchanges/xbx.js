@@ -1,6 +1,6 @@
 const https = require('https');
 
-function XBX(index_acceptors) {
+function ECX(index_acceptors) {
     this.timeout = 2000;
     this.index_acceptors = index_acceptors;
     try {
@@ -11,12 +11,12 @@ function XBX(index_acceptors) {
     }
 }
 
-XBX.prototype.update = function() {
+ECX.prototype.update = function() {
     var self = this;
 
     var options = {
         host: 'tradeblock.com',
-        path: '/api/markets/xbx/',
+        path: '/api/markets/ecx/',
         port: 443,
         method: 'GET'
     };
@@ -30,12 +30,9 @@ XBX.prototype.update = function() {
 
         response.on('end', function() {
             var data = JSON.parse(str);
-            self.idx = data.xbx;
+            self.idx = data.ecx;
             for (var i = 0; i < self.index_acceptors.length; i++)
                 self.index_acceptors[i].idx = self.idx;
-	    self.idx2 = data.xbx;
-            for (var i = 0; i < self.index_acceptors.length; i++)
-                self.index_acceptors[i].idx2 = self.idx2;
         });
     }
 
@@ -47,4 +44,4 @@ XBX.prototype.update = function() {
     }, self.timeout);
 };
 
-module.exports = XBX;
+module.exports = ECX;
