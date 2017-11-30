@@ -9,7 +9,7 @@ var finex = require('./exchanges/finex');
 var stamp = require('./exchanges/stamp');
 var bittrex = require('./exchanges/bittrex');
 var poloniex = require('./exchanges/poloniex');
-var cex = require('./exchanges/cex');
+//var cex = require('./exchanges/cex');
 var liqui = require('./exchanges/liqui');
 var binance = require('./exchanges/binance');
 var hitbtc = require('./exchanges/hitbtc');
@@ -117,7 +117,7 @@ var EthMonitor = function() {
             res.setHeader('Content-Type', 'application/json');
             res.setHeader('Cache-Control', 'no-cache, no-store');
             res.end(JSON.stringify({
-                markets: [self.gemini, self.kraken, self.gdax, self.finex, self.stamp, self.bittrex, self.poloniex, self.cex, self.liqui, self.binance, self.hitbtc ],
+                markets: [self.gemini, self.kraken, self.gdax, self.finex, self.stamp, self.bittrex, self.poloniex, self.liqui, self.binance, self.hitbtc ],
                 idx: self.ehx.idx,
             }));
         };
@@ -172,12 +172,12 @@ var EthMonitor = function() {
         self.stamp = new stamp();
 	    self.bittrex = new bittrex();
 	    self.poloniex = new poloniex();
-        self.cex = new cex();
+        //self.cex = new cex();
 	    self.liqui = new liqui();
         self.binance = new binance();
 	    self.hitbtc = new hitbtc();
 	    //self.bitmex = new bitmex();
-        self.ehx = new ehx([ self.gemini, self.kraken, self.gdax, self.finex, self.stamp, self.bittrex, self.poloniex, self.cex, self.liqui, self.binance, self.hitbtc ]);
+        self.ehx = new ehx([ self.gemini, self.kraken, self.gdax, self.finex, self.stamp, self.bittrex, self.poloniex, self.liqui, self.binance, self.hitbtc ]);
     };
 
 };
