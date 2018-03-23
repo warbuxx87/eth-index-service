@@ -1,6 +1,9 @@
 <!doctype html>
 <html ng-app="proview" >
 <head>
+  <!-- Start of HubSpot Embed Code -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/1948713.js"></script>
+<!-- End of HubSpot Embed Code -->
   <meta charset="utf-8">
   <title>Arbitrage - Exchange Monitor Ethereum</title>
   <script src="angular.min.js"></script>
@@ -34,8 +37,8 @@
 <!-- BEGIN BODY -->
 <body ng-controller="MainCtrl" class="page-header-fixed page-quick-sidebar-over-content page-full-width page-footer">
 
-	<div class="page-logo center">   
-                <span class="temp_logo">Arbitrage Exchange Monitor Ethereum</span>   
+	<div class="page-logo center">
+                <span class="temp_logo">Arbitrage Exchange Monitor Ethereum</span>
         </div>
 
 <!-- BEGIN CONTAINER -->
@@ -43,7 +46,7 @@
 
     <!-- BEGIN CONTENT -->
     <div class="page-content-wrapper">
-	       
+
 
         <div class="page-content">
             <!-- BEGIN PAGE HEADER-->
@@ -63,15 +66,15 @@
                             <div class="caption">USD Price Index: {{data.idx}} </div>
                             <div class="tools"><i data-original-title="live comparison of ETH/USD bid & ask prices" data-placement="top" data-container="body" class="fa fa-question tooltips"></i></div>
                         </div>
-                        <div class="portlet-body">                         
+                        <div class="portlet-body">
   <table class="table table-bordered table-hover table-striped">
     <thead>
     <tr>
        <th>Exchange</th>
        <th>Bid</th>
-       <th>Ask</th>    
+       <th>Ask</th>
        <th>Last</th>
-       <th>Volume</th>    
+       <th>Volume</th>
        <th>Updated</th>
     </tr>
     </thead>
@@ -82,28 +85,28 @@
         <td>${{ round10(market.ask, 2) }}</td>
 	<td>${{ round10(market.last, 2) }} </td>
         <td>{{ round10(market.volume, 2) }} ETH </td>
-        <td>{{ market.updated.toString().substr(11, 8) }}</td>    
+        <td>{{ market.updated.toString().substr(11, 8) }}</td>
     </tr>
     </tbody>
   </table>
 				</div>
-			</div>	
-			</div>	
+			</div>
+			</div>
 	<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12">
 	  <div class="strategy lead" ng-show="data.margin">
-     Strategy: Buy "{{ data.buy_market.name }}" at <b class="label-up">{{ round10(data.buy_market.ask, 2) }}</b>, 
+     Strategy: Buy "{{ data.buy_market.name }}" at <b class="label-up">{{ round10(data.buy_market.ask, 2) }}</b>,
      Sell "{{ data.sell_market.name }}" at <b class="logo_red">{{ round10(data.sell_market.bid, 2) }}</b>,
-     Profit: <b>{{ round10(data.margin, 2) }}%</b>.                                   
+     Profit: <b>{{ round10(data.margin, 2) }}%</b>.
   </div>
   <div class="strategy note note-info" ng-hide="data.margin">
      Arbitrage strategy: None found.
   </div>
   <div class="note note-info"><p>All percents are calculated in comparison with the Price Index above, and take account of the exchange's fees. But they do not automatically account for exchange trade volume discounts. </p>
-  
+
   </div>
 
-	</div>		
-   
+	</div>
+
 
 
     </div>
