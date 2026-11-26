@@ -1,30 +1,35 @@
-# Ethereum Arbitrage Monitor
-Exchange monitor dashboard, connects to various exchanges through API, may be useful to find arbitrage opportunities
+# ETH Arbitrage Monitor
 
-## Intention
-It is a known fact that the Ethereum prices differ from exchange to exchange. The question of how to help different markets find equilibrium by buying a cheap market and selling an expensive one, taking profit for the operation, has a long history.
+> Live Ethereum price monitor across 17 exchanges that highlights cross-exchange arbitrage spreads. Node.js · Express · AngularJS.
 
-This project's idea is to provide a live tool to compare exchanges' bid/ask (=buy/sell) prices to the same number which indicates a "fair" Ethereum price for the moment. This creates a system of coordinates to the comparison, and clearly divides "cheap" markets from "expensive" ones.
+<p>
+<img src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
+<img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express" />
+<img src="https://img.shields.io/badge/AngularJS-E23237?style=flat-square&logo=angularjs&logoColor=white" alt="AngularJS" />
+</p>
 
-Obviously, the "fairness" concept is a subjective one. This dashboard uses [a weighted average of several impactful exchange prices](https://tradeblock.com/) to get the Ethereum price index which all prices are compared to.
+Compares live ETH bid/ask prices across exchanges and surfaces the best buy-low / sell-high pair at any moment. It was the ETH counterpart of the BTC [price-index-dashboard](https://github.com/warbuxx87/price-index-dashboard).
 
-We can also go further and see how much we can win if Etheruem is purchased at the lowest market and sold on the highest one right now. We should warn, however, that such strategy has some risk involved, because it is difficult to perform two operations at the same time, and each exchange market has its own rules about moving funds.
+## How it works
 
-## Demo
-https://eth.arbi.ninja/
+- `exchanges/` holds 17 exchange adapters (Binance, Bitfinex, BitMEX, Bittrex, GDAX, Gemini, HitBTC, Kraken, Poloniex and others).
+- `eth_index.js` polls each venue and computes spreads between every pair of exchanges.
+- An AngularJS front end in `public/` refreshes the market table and the best-spread pair continuously.
 
-## Supported exchanges
-* http://bitfinex.com/
-* http://okcoin.com/
-* http://itbit.com/
-* http://bitstamp.com/
-* http://quadrigacx.com/
-* http://quoine.com/
-* http://kraken.com/
-* http://coinbase.com/
-* http://gemini.com/
-* http://bittrex.com/
-* http://poloniex.com/
-* http://binance.com/
-* http://liqui.com/
+## Stack
 
+Node.js, Express, AngularJS
+
+## Running locally
+
+```bash
+npm install
+node eth_index.js
+```
+
+## Credits
+
+Built by me, 2017–2018.
+
+---
+<sub>Part of <a href="https://github.com/warbuxx87">Ryan Breen's</a> work · <a href="https://www.linkedin.com/in/breen-ryan/">LinkedIn</a></sub>
